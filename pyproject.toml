@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ce-credit-logger"
+version = "0.1.0"
+description = "Local-first CLI for nurses to log continuing-education hours, courses, providers, and renewal dates."
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+ce-log = "ce_logger.cli:main"
+
+[tool.setuptools]
+packages = ["ce_logger", "tests"]
