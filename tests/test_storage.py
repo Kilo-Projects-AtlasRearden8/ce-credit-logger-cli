@@ -32,3 +32,10 @@ def test_storage_missing_file_returns_empty(tmp_path):
     path = tmp_path / "missing.json"
     storage = Storage(str(path))
     assert storage.all() == []
+
+
+def test_storage_corrupt_file_returns_empty(tmp_path):
+    path = tmp_path / "corrupt.json"
+    path.write_text("{ not valid json", encoding="utf-8")
+    storage = Storage(str(path))
+    assert storage.all() == []

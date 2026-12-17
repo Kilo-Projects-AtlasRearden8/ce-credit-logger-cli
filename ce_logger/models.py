@@ -27,9 +27,3 @@ class Entry:
             category=data["category"],
             created_at=data.get("created_at", ""),
         )
-
-
-@dataclass
-class RenewalGoal:
-    renewal_date: str
-    required_hours: float

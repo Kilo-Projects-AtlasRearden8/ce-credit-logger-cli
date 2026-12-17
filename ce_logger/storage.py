@@ -13,8 +13,11 @@ class Storage:
     def load(self):
         if not os.path.exists(self.path):
             return []
-        with open(self.path, "r", encoding="utf-8") as handle:
-            data = json.load(handle)
+        try:
+            with open(self.path, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (json.JSONDecodeError, OSError):
+            return []
         if not isinstance(data, list):
             return []
         return [Entry.from_dict(item) for item in data]

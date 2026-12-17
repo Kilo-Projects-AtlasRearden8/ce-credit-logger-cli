@@ -1,19 +1,39 @@
 # CE Credit Logger CLI
 
-Local-first command-line tool for nurses to log continuing-education (CE) hours,
-courses, providers, and renewal dates for license renewal. Data is stored in a
-local JSON file; export to CSV for state audits. No account, no subscription, no
-network required.
+A local-first command-line tool for nurses to log continuing-education (CE)
+hours, courses, providers, and renewal dates for license renewal. Everything is
+stored in a plain JSON file on your own computer, and you can export to CSV for
+any state audit. No account, no subscription, no network, no API keys.
 
 Built and maintained by **Asdale Dynamics, LLC** (Indiana) — beginner-friendly,
-plain-English tools that work offline.
+plain-English tools that work offline, written "like a friend would": clear,
+step by step, never condescending.
+
+## Who this is for
+
+Registered nurses, licensed practical nurses, and advanced practice registered
+nurses who need to track CE hours — including category-specific requirements such
+as opioid prescribing or pain management — to prove they met state
+license-renewal rules. If you currently copy certificates into a spreadsheet or
+paper notebook and worry about a miscounted hour or a missed renewal date, this
+tool is for you.
 
 ## Usage
 
-Install in editable mode:
+You can run the tool without installing anything:
+
+```bash
+python3 -m ce_logger.cli add --course "Opioid Prescribing Safety" \
+  --provider "Indiana Nurses CE" --hours 2 --date 2026-02-10 --category opioid
+```
+
+Or install it as a `ce-log` command (use `--break-system-packages` if your
+Python refuses installs, as on some managed systems):
 
 ```bash
 pip install -e .
+ce-log add --course "Opioid Prescribing Safety" --provider "Indiana Nurses CE" \
+  --hours 2 --date 2026-02-10 --category opioid
 ```
 
 Add a CE entry:
@@ -49,7 +69,8 @@ pytest
 
 ## Commands
 
-- `add` — record a CE entry (course, provider, hours, date, category). Dates are validated as real calendar dates and hours must be greater than zero.
+- `add` — record a CE entry (course, provider, hours, date, category). Dates are
+  validated as real calendar dates and hours must be greater than zero.
 - `list` — print all entries and total hours.
 - `export` — write all entries to a CSV file.
 - `renewal` — show completed vs. required hours before a renewal date.
